@@ -527,6 +527,7 @@
       }
 
       const failCount = checks.filter(c => !c.ok).length;
+      const safeFmt = escapeHtml(format).replace(/'/g, '');
       const checksHtml = checks.map(c =>
         `<li style="margin-bottom:8px;color:${c.ok ? '#34d399' : '#fca5a5'};">
           <strong>${c.ok ? '&#10003; PASS' : '&#10007; ISSUE'}:</strong> ${escapeHtml(c.msg)}
@@ -551,7 +552,7 @@
           <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(16,185,129,0.09);border:1px solid rgba(52,211,153,0.35);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:0.85rem;">
             <div><strong style="color:#6ee7b7;">Still stuck on a cryptic bank portal error?</strong> Paste just the error code (zero account numbers needed) for a <strong>Free Diagnosis</strong> or <strong>$29 Priority Fix</strong>.</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline" style="border-color:#34d399;color:#6ee7b7;font-weight:700;" onclick="launchAuditorDiagnosis('${escapeHtml(format).replace(/'/g, '')}')">&#128736;&#65039; Free Error Diagnosis</button>
+              <button type="button" class="btn btn-outline" style="border-color:#34d399;color:#6ee7b7;font-weight:700;" onclick="launchAuditorDiagnosis('${safeFmt}')">&#128736;&#65039; Free Error Diagnosis</button>
               <button type="button" class="btn btn-outline" style="border-color:#fbbf24;color:#fde68a;font-weight:700;" onclick="launchAuditorPass('pro30d')">&#128640; Priority Fix + 30d Pro ($29)</button>
             </div>
           </div>
